@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
+    <ApplicationIcon>Assets\haidou.ico</ApplicationIcon>
+    <AssemblyName>HexGem</AssemblyName>
+    <RootNamespace>HexGem</RootNamespace>
+    <!-- 唯一版本号来源：只改这里，界面标题/侧边栏/日志/文件属性自动同步 -->
+    <Version>1.1.0</Version>
+    <AssemblyVersion>$(Version).0</AssemblyVersion>
+    <FileVersion>$(Version).0</FileVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>海克斯宝石 (HexGem)</Product>
+    <Description>海克斯宝石 (HexGem) · 英雄联盟大乱斗桌面客户端与局内悬浮助手（Apple Dark 分离式客户端 · ARAMKit 全量榜单 · 多出装思路自定义同步 · 穿透锁定控制 · 海克斯胜率与组合联动）</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="HexGem.Tests" />
+    <Resource Include="Assets\haidou_logo.png" />
+    <EmbeddedResource Include="Assets\haidou.ico" LogicalName="HexGem.Resources.haidou.ico" />
+    <EmbeddedResource Include="..\..\data\catalog\champions.json.gz" LogicalName="HexGem.Resources.champions.json.gz" />
+    <EmbeddedResource Include="..\..\data\catalog\items.json.gz" LogicalName="HexGem.Resources.items.json.gz" />
+    <EmbeddedResource Include="..\..\data\catalog\augments.json.gz" LogicalName="HexGem.Resources.augments.json.gz" Condition="Exists('..\..\data\catalog\augments.json.gz')" />
+    <EmbeddedResource Include="..\..\data\catalog\hero_augments_bundle.json.gz" LogicalName="HexGem.Resources.hero_augments_bundle.json.gz" Condition="Exists('..\..\data\catalog\hero_augments_bundle.json.gz')" />
+    <EmbeddedResource Include="..\..\data\catalog\augment_combos_bundle.json.gz" LogicalName="HexGem.Resources.augment_combos_bundle.json.gz" Condition="Exists('..\..\data\catalog\augment_combos_bundle.json.gz')" />
+    <EmbeddedResource Include="..\..\data\haidou\aramkit_bundle.json.gz" LogicalName="HexGem.Resources.aramkit_bundle.json.gz" Condition="Exists('..\..\data\haidou\aramkit_bundle.json.gz')" />
+  </ItemGroup>
+</Project>
