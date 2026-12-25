@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="海克斯宝石 (HexGem) — 英雄联盟大乱斗与海克斯大乱斗桌面客户端及局内悬浮助手，单文件免安装、纯只读安全。" />
+  <meta name="theme-color" content="#070B14" />
+  <title>海克斯宝石 · HexGem</title>
+  <link rel="icon" href="./assets/favicon.ico" />
+  <link rel="apple-touch-icon" href="./assets/logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- iOS 弥散光感背景层 -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="ambient-noise"></div>
+  </div>
+
+  <!-- 悬浮毛玻璃导航栏 -->
+  <header class="nav-wrap">
+    <nav class="nav-pill glass-surface" aria-label="主导航">
+      <a href="#download" class="brand">
+        <img src="./assets/logo.png" alt="HexGem Logo" class="brand-logo" width="28" height="28" />
+        <span class="brand-name" data-bind="appName">海克斯宝石</span>
+        <span class="version-pill" data-bind="version">v1.1.0</span>
+      </a>
+
+      <div class="nav-links" role="tablist">
+        <a href="#download" class="nav-link is-active" data-section="download">下载</a>
+        <a href="#features" class="nav-link" data-section="features">介绍</a>
+        <a href="#feedback" class="nav-link" data-section="feedback">Bug 反馈</a>
+      </div>
+
+      <button type="button" id="themeToggle" class="icon-btn" aria-label="切换浅色或深色玻璃外观" title="切换深浅外观">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ==================== 1. 下载区 ==================== -->
+    <section id="download" class="section hero-section">
+      <div class="hero-header reveal">
+        <div class="app-icon-shell glass-surface">
+          <img src="./assets/logo.png" alt="海克斯宝石图标" class="app-icon" width="76" height="76" />
+        </div>
+
+        <div class="hero-badge-row">
+          <span class="meta-chip glass-chip">
+            <span class="status-dot"></span>
+            <span data-bind="version">v1.1.0</span> 正式版
+          </span>
+          <span class="meta-chip glass-chip" data-bind="fileSize">91.5 MB</span>
+          <span class="meta-chip glass-chip" data-bind="systemReq">Windows 10 / 11 (64位)</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span data-bind="appName">海克斯宝石</span>
+          <span class="hero-title-en" data-bind="appEnName">HexGem</span>
+        </h1>
+        <p class="hero-subtitle">
+          英雄联盟大乱斗与海克斯大乱斗桌面助手。<br />
+          单文件免安装，局内海克斯秒级识别与悬浮出装，全程只读无自动化操作。
+        </p>
+      </div>
+
+      <!-- 多线下载主卡片 -->
+      <div class="download-card glass-surface reveal">
+        <div class="download-card-head">
+          <div>
+            <h2 class="card-kicker">多线高速下载</h2>
+            <p class="card-sub">单一绿色 EXE，下载后双击即可运行（默认请求管理员权限以读取客户端状态）</p>
+          </div>
+          <span class="release-date-tag">更新于 <span data-bind="releaseDate">2026-12-25</span></span>
+        </div>
+
+        <!-- 主通道：国内高速 + GitHub 官方 -->
+        <div class="download-primary-grid">
+          <button type="button" id="btnDownloadCn" class="dl-btn dl-btn-cn">
+            <span class="dl-btn-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+              </svg>
+            </span>
+            <span class="dl-btn-body">
+              <span class="dl-btn-title-row">
+                <span class="dl-btn-title">国内高速下载</span>
+                <span class="dl-tag dl-tag-fast" id="cnBadge">推荐 · 免登录</span>
+              </span>
+              <span class="dl-btn-desc" id="cnDesc">Cloudflare Workers 自建加速 · 直链下载</span>
+            </span>
+            <span class="dl-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M5 12l7 7 7-7"></path>
+              </svg>
+            </span>
+          </button>
+
+          <a id="btnDownloadGithub" href="#" class="dl-btn dl-btn-official" rel="noopener">
+            <span class="dl-btn-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
+              </svg>
+            </span>
+            <span class="dl-btn-body">
+              <span class="dl-btn-title-row">
+                <span class="dl-btn-title">GitHub 官方下载</span>
+                <span class="dl-tag">原始直链</span>
+              </span>
+              <span class="dl-btn-desc">海外或已开启代理环境直连 · <span data-bind="fileName">HexGem.exe</span></span>
+            </span>
+            <span class="dl-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M5 12l7 7 7-7"></path>
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <!-- 国内网盘备用分流条 -->
+        <div class="download-mirrors">
+          <span class="mirror-label">备用分流</span>
+
+          <div class="mirror-pills">
+            <button type="button" id="btnDownloadLanzou" class="mirror-pill glass-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+              </svg>
+              <span>蓝奏云备用</span>
+              <span class="mirror-state" id="lanzouState">待配置</span>
+            </button>
+
+            <button type="button" id="btnDownloadPan123" class="mirror-pill glass-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+                <path d="M7 9h10M7 13h6"></path>
+              </svg>
+              <span>123云盘备用</span>
+              <span class="mirror-state" id="pan123State">待配置</span>
+            </button>
+
+            <a id="linkAllReleases" href="#" target="_blank" rel="noopener" class="mirror-pill glass-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              </svg>
+              <span>历史版本</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 可折叠更新日志 -->
+        <details class="changelog-disclosure">
+          <summary class="changelog-summary">
+            <span>查看 <strong data-bind="version">v1.1.0</strong> 更新内容与运行提示</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </summary>
+          <div class="changelog-body">
+            <ul id="changelogList" class="changelog-list"></ul>
+            <p class="run-tip">
+              运行提示：Windows SmartScreen 首次拦截时点「更多信息 → 仍要运行」即可；局内 OCR 使用系统自带中文识别，无需额外安装插件。
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 介绍区 ==================== -->
+    <section id="features" class="section">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">功能介绍</span>
+        <h2 class="section-title">轻量专注，为海克斯大乱斗而生</h2>
+        <p class="section-desc">只保留对局真正用得上的核心辅助，开局自动生效，不打扰视野与操作。</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card bento-wide glass-surface reveal">
+          <div class="feature-icon icon-cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path>
+              <rect x="7" y="7" width="10" height="10" rx="2"></rect>
+            </svg>
+          </div>
+          <h3>局内海克斯秒级识别</h3>
+          <p>调用 Windows 内置中文 OCR，自动识别 3 卡或 4 卡选卡界面，并在卡面顶部直接标出胜率、推荐梯度、陷阱提示与高胜组合联动。专项增强金色两字海克斯识别，支持重随即时刷新与 1080p / 2K / 带鱼屏适配。</p>
+        </article>
+
+        <article class="bento-card glass-surface reveal">
+          <div class="feature-icon icon-purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+            </svg>
+          </div>
+          <h3>「大法师」刷新技能提醒</h3>
+          <p>内置 18 位英雄互刷连招、技能等级与急速门槛。仅在对应英雄选到「大法师」后才自动浮现于出装窗，选到「纯粹主义者」自动重算降低后的急速需求。</p>
+        </article>
+
+        <article class="bento-card glass-surface reveal">
+          <div class="feature-icon icon-blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="14" rx="3"></rect>
+              <path d="M8 21h8M12 18v3M7 9h10M7 13h6"></path>
+            </svg>
+          </div>
+          <h3>局内出装悬浮窗</h3>
+          <p>置顶半透明可拖动，自动展示起手装、核心装、备选局势装与加点顺序。支持多套出装思路自定义保存，一键锁定鼠标穿透不误触。</p>
+        </article>
+
+        <article class="bento-card glass-surface reveal">
+          <div class="feature-icon icon-gold">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20V10M18 20V4M6 20v-4"></path>
+            </svg>
+          </div>
+          <h3>自动同步与全量榜单</h3>
+          <p>对接本地客户端，选人与开局自动切换当前英雄攻略。内置英雄、装备、海克斯胜率榜，以及黑马宝藏、灵魂伴侣等趣味榜单。</p>
+        </article>
+
+        <article class="bento-card glass-surface reveal">
+          <div class="feature-icon icon-emerald">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </div>
+          <h3>纯只读 · 单文件免安装</h3>
+          <p>只读取客户端接口与屏幕画面，不注入游戏进程、不修改内存、零自动化操作。单个 EXE 打包，自带运行库，关闭自动收入系统托盘。</p>
+        </article>
+      </div>
+
+      <!-- 极简快捷键胶囊栏 -->
+      <div class="shortcut-strip glass-surface reveal" aria-label="默认快捷键">
+        <span class="shortcut-label">默认快捷键</span>
+        <div class="shortcut-items">
+          <span class="shortcut-item"><kbd>F7</kbd> 手动识别海克斯</span>
+          <span class="shortcut-item"><kbd>F8</kbd> 精简 / 完整出装</span>
+          <span class="shortcut-item"><kbd>F9</kbd> 显示 / 隐藏悬浮窗</span>
+          <span class="shortcut-item"><kbd>F10</kbd> 锁定 / 解锁鼠标穿透</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. Bug 反馈区 ==================== -->
+    <section id="feedback" class="section">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">Bug 反馈</span>
+        <h2 class="section-title">遇到问题？一分钟告诉我们</h2>
+        <p class="section-desc">识别遗漏、界面错位或功能建议都可以直接提交，附带日志可最快定位修复。</p>
+      </div>
+
+      <div class="feedback-card glass-surface reveal">
+        <form id="feedbackForm" class="feedback-form" novalidate>
+          <div class="field-group">
+            <label class="field-label">问题类型</label>
+            <div class="segmented-control" role="radiogroup" aria-label="问题类型">
+              <button type="button" class="seg-btn is-selected" data-type="海克斯识别异常">海克斯识别异常</button>
+              <button type="button" class="seg-btn" data-type="悬浮窗显示问题">悬浮窗显示</button>
+              <button type="button" class="seg-btn" data-type="英雄同步异常">英雄同步</button>
+              <button type="button" class="seg-btn" data-type="功能建议">功能建议</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="fbResolution" class="field-label">游戏分辨率 / 窗口模式（选填）</label>
+              <input id="fbResolution" type="text" class="glass-input" placeholder="例如：2560×1440 无边框 / 1920×1080 全屏" />
+            </div>
+            <div class="field-group">
+              <label for="fbContact" class="field-label">联系方式（选填）</label>
+              <input id="fbContact" type="text" class="glass-input" placeholder="QQ / 邮箱 / GitHub 昵称（方便回复）" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="fbDetail" class="field-label">问题描述</label>
+            <textarea id="fbDetail" rows="4" class="glass-input glass-textarea" placeholder="简单描述遇到了什么情况，例如：选到哪个海克斯没识别出来、什么英雄、怎么复现……"></textarea>
+          </div>
+
+          <!-- 日志路径快捷提示 -->
+          <div class="log-helper glass-chip">
+            <div class="log-helper-text">
+              <span class="log-helper-title">诊断日志目录</span>
+              <code id="logPathCode">%LocalAppData%\HexGem\logs</code>
+            </div>
+            <button type="button" id="btnCopyLogPath" class="mini-pill-btn">复制路径</button>
+          </div>
+
+          <div class="feedback-actions">
+            <button type="submit" class="action-btn action-primary">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
+              </svg>
+              <span>前往 GitHub 提交反馈</span>
+            </button>
+
+            <button type="button" id="btnCopyFeedback" class="action-btn action-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>一键复制反馈模板</span>
+            </button>
+          </div>
+
+          <!-- 可选联系方式（由 config.js 自动填充，未配置时隐藏） -->
+          <div id="extraContacts" class="extra-contacts" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 极简页脚 -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">
+        <span data-bind="appName">海克斯宝石</span> · <span data-bind="appEnName">HexGem</span> <span data-bind="version">v1.1.0</span>
+        <span class="footer-sep">·</span>
+        <a id="footerRepoLink" href="#" target="_blank" rel="noopener">GitHub 开源仓库</a>
+      </p>
+      <p class="footer-disclaimer">本项目为个人学习交流用途，与 Riot Games / 腾讯无关。英雄联盟及相关素材版权归其所有者所有。</p>
+    </div>
+  </footer>
+
+  <!-- 通道提示毛玻璃弹窗（未配置加速/网盘或含提取码时使用） -->
+  <div id="channelModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel glass-surface">
+      <div class="modal-head">
+        <h3 id="modalTitle">下载提示</h3>
+        <button type="button" id="modalClose" class="icon-btn icon-btn-sm" aria-label="关闭弹窗">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p id="modalDesc" class="modal-desc"></p>
+      <div id="modalCodeRow" class="modal-code-row glass-chip" hidden>
+        <span>提取码：<strong id="modalCodeValue"></strong></span>
+        <button type="button" id="btnCopyCode" class="mini-pill-btn">复制提取码</button>
+      </div>
+      <div class="modal-actions">
+        <a id="modalPrimaryAction" href="#" target="_blank" rel="noopener" class="action-btn action-primary">前往下载</a>
+        <button type="button" id="modalDismiss" class="action-btn action-secondary">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- iOS 风格悬浮 Toast -->
+  <div id="toast" class="toast glass-surface" role="status" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
