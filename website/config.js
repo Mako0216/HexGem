@@ -36,12 +36,6 @@ window.HEXGEM_CONFIG = {
     lanzou: {
       url: 'https://wwben.lanzoul.com/iOuXO4krrfkj',
       code: '7vpw'
-    },
-
-    // 4. 123云盘备用（安装包超过 100 MB 时的免折腾备用）
-    pan123: {
-      url: '',   // 示例：'https://www.123pan.com/s/xxxxxxxx'
-      code: ''   // 提取码（若无提取码留空）
     }
   },
 

@@ -15,11 +15,8 @@
   const cnProxyUrl = workerBase ? `${workerBase}/${officialUrl}` : '';
 
   const lanzou = (cfg.downloads && cfg.downloads.lanzou) || {};
-  const pan123 = (cfg.downloads && cfg.downloads.pan123) || {};
   const lanzouUrl = (lanzou.url || '').trim();
   const lanzouCode = (lanzou.code || '').trim();
-  const pan123Url = (pan123.url || '').trim();
-  const pan123Code = (pan123.code || '').trim();
 
   // 1. 基础文案绑定
   document.querySelectorAll('[data-bind]').forEach((el) => {
@@ -131,14 +128,9 @@
   }
 
   const lanzouState = document.getElementById('lanzouState');
-  const pan123State = document.getElementById('pan123State');
   if (lanzouUrl && lanzouState) {
     lanzouState.textContent = lanzouCode ? `码 ${lanzouCode}` : '可用';
     lanzouState.classList.add('is-ready');
-  }
-  if (pan123Url && pan123State) {
-    pan123State.textContent = pan123Code ? `码 ${pan123Code}` : '可用';
-    pan123State.classList.add('is-ready');
   }
 
   let activeCode = '';
@@ -217,7 +209,6 @@
     });
   }
   bindMirror('btnDownloadLanzou', '蓝奏云备用', lanzouUrl, lanzouCode);
-  bindMirror('btnDownloadPan123', '123云盘', pan123Url, pan123Code);
 
   // 3. Bug 反馈交互
   let selectedType = '海克斯识别异常';
