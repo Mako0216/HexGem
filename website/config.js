@@ -34,8 +34,8 @@ window.HEXGEM_CONFIG = {
 
     // 3. 蓝奏云备用（免登录直下，单文件约 100 MB 以内适用）
     lanzou: {
-      url: '',   // 示例：'https://wwx.lanzout.com/xxxxxxxx'
-      code: ''   // 提取码（若无提取码留空）
+      url: 'https://wwben.lanzoul.com/iOuXO4krrfkj',
+      code: '7vpw'
     },
 
     // 4. 123云盘备用（安装包超过 100 MB 时的免折腾备用）
