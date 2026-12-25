@@ -30,7 +30,7 @@ window.HEXGEM_CONFIG = {
     //    部署 website/worker/gh-proxy-worker.js 后，将你的 Worker 域名填在这里
     //    示例：'https://hexgem-dl.你的子域.workers.dev'（末尾不带斜杠）
     //    填好后会自动拼接官方直链，后续发版只改上面的 version 即可自动生效！
-    cfWorkerBase: '',
+    cfWorkerBase: 'https://hexgem-dl.paradiise0216.workers.dev',
 
     // 3. 蓝奏云备用（免登录直下，单文件约 100 MB 以内适用）
     lanzou: {
