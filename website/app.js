@@ -97,8 +97,19 @@
     if (e.key === 'Escape') closeAllModals();
   });
 
-  // 简介详情弹窗 & 右下角反馈弹窗
-  document.getElementById('btnOpenIntro')?.addEventListener('click', () => openModalById('introModal'));
+  // 背景视频：确保静音自动循环播放（尊重系统减弱动效偏好）
+  const bgVideo = document.getElementById('bgVideo');
+  if (bgVideo) {
+    bgVideo.muted = true;
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      bgVideo.pause();
+    } else {
+      bgVideo.play().catch(() => {});
+    }
+  }
+
+  // 右下角反馈弹窗
   document.getElementById('btnOpenFeedback')?.addEventListener('click', () => openModalById('feedbackModal'));
 
   // 2. 下载 1（GitHub 官方）& 下载 2（国内加速 + 网盘备用）

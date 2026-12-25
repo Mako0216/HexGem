@@ -11,44 +11,29 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- 官方海克斯大乱斗宣传图 + 电影级渐变背景层 -->
+  <!-- 动态视频背景 + 电影级渐变遮罩层 -->
   <div class="bg-stage" aria-hidden="true">
-    <div class="bg-art"></div>
+    <video id="bgVideo"
+           class="bg-video"
+           autoplay
+           muted
+           loop
+           playsinline
+           preload="auto"
+           poster="./assets/hero-bg-poster.jpg">
+      <source src="./assets/hero-bg.mp4" type="video/mp4" />
+    </video>
     <div class="bg-gradient-fade"></div>
     <div class="bg-vignette"></div>
   </div>
 
-  <!-- 一屏主舞台：严格对应 简介(上) + 下载1/下载2(中) + 反馈(右下) -->
+  <!-- 一屏主舞台：居中大标题与简介 + 左右下载1/下载2 + 右下角反馈 -->
   <main class="stage">
-    <!-- 1. 中上方长条毛玻璃：简介 -->
-    <section class="intro-bar glass-panel" aria-label="软件简介">
-      <div class="intro-left">
-        <div class="logo-box">
-          <img src="./assets/logo.png" alt="海克斯宝石 Logo" width="52" height="52" />
-        </div>
-        <div class="intro-copy">
-          <div class="intro-title-row">
-            <h1 class="app-title">
-              <span data-bind="appName">海克斯宝石</span>
-              <span class="app-title-en" data-bind="appEnName">HexGem</span>
-            </h1>
-            <span class="pill-ver" data-bind="version">v1.1.0</span>
-            <span class="pill-meta" data-bind="fileSize">91.5 MB</span>
-            <span class="pill-meta">Win10 / 11</span>
-          </div>
-          <p class="intro-desc">
-            英雄联盟海克斯大乱斗桌面助手 · 局内海克斯秒级识别、推荐出装悬浮窗与 18 英雄「大法师」刷新技能提醒 · 纯只读、单文件免安装。
-          </p>
-        </div>
-      </div>
-
-      <button type="button" id="btnOpenIntro" class="intro-more-btn">
-        <span>功能介绍</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m9 18 6-6-6-6"></path>
-        </svg>
-      </button>
-    </section>
+    <!-- 1. 顶部无框大标题 + 小字简介 -->
+    <header class="hero-header" aria-label="软件简介">
+      <h1 class="hero-title" data-bind="appName">海克斯宝石</h1>
+      <p class="hero-subtitle">英雄联盟海克斯大乱斗桌面助手 · 局内海克斯秒级识别、推荐出装悬浮窗与大法师刷新技能提醒</p>
+    </header>
 
     <!-- 2. 中间左右并排两大毛玻璃框：下载 1 / 下载 2 -->
     <section class="download-duo" aria-label="多线下载">
@@ -132,53 +117,7 @@
     <span>Bug 反馈</span>
   </button>
 
-  <!-- ==================== 浮层 1：功能介绍 & 更新日志 ==================== -->
-  <div id="introModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="introModalTitle">
-    <div class="modal-sheet modal-sheet-lg glass-panel">
-      <div class="modal-head">
-        <div>
-          <h3 id="introModalTitle">海克斯宝石 · 功能介绍</h3>
-          <p class="modal-sub">更新于 <span data-bind="releaseDate">2026-12-25</span> · 当前版本 <span data-bind="version">v1.1.0</span></p>
-        </div>
-        <button type="button" class="close-btn" data-close-modal="introModal" aria-label="关闭">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
-        </button>
-      </div>
-
-      <div class="feature-list">
-        <div class="feature-item">
-          <strong>局内海克斯秒级识别（OCR）</strong>
-          <p>调用 Windows 内置中文识别，自动标记 3/4 张海克斯的胜率、推荐度、陷阱提醒与高胜组合，专项增强金色两字卡识别，支持重随即时刷新。</p>
-        </div>
-        <div class="feature-item">
-          <strong>「大法师」刷新技能玩法提醒</strong>
-          <p>内置 18 位英雄专属互刷连招与急速门槛，仅在对应英雄选到「大法师」时弹出，选到「纯粹主义者」自动重算所需急速。</p>
-        </div>
-        <div class="feature-item">
-          <strong>局内出装悬浮窗 & 自动同步</strong>
-          <p>选人与对局自动切换英雄攻略，支持多套出装思路自定义保存，内置全量胜率榜与黑马、灵魂伴侣等趣味榜单。</p>
-        </div>
-        <div class="feature-item">
-          <strong>纯只读安全 · 单文件免安装</strong>
-          <p>不注入进程、不改内存、零自动操作；双击 EXE 即用（默认管理员权限以读取客户端状态），关闭收入托盘。</p>
-        </div>
-      </div>
-
-      <div class="hotkey-bar">
-        <span><kbd>F7</kbd> 扫描海克斯</span>
-        <span><kbd>F8</kbd> 精简出装</span>
-        <span><kbd>F9</kbd> 显隐悬浮窗</span>
-        <span><kbd>F10</kbd> 穿透锁定</span>
-      </div>
-
-      <div class="changelog-box">
-        <div class="changelog-title"><span data-bind="version">v1.1.0</span> 更新内容</div>
-        <ul id="changelogList" class="changelog-list"></ul>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== 浮层 2：Bug 反馈 ==================== -->
+  <!-- ==================== 浮层 1：Bug 反馈 ==================== -->
   <div id="feedbackModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
     <div class="modal-sheet glass-panel">
       <div class="modal-head">
